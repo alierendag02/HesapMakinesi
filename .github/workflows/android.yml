@@ -1,0 +1,48 @@
+name: Build Android
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: Bağımlılıkları yükle
+        run: npm install
+
+      - name: Android bağımlılıklarını yükle
+        run: npm install @capacitor/android@6
+
+      - name: Web dosyalarını kopyala
+        run: npx cap copy android
+
+      - name: Android projesini derle
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+          ./gradlew bundleRelease
+
+      - name: APK yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-apk
+          path: android/app/build/outputs/apk/release/*.apk
+
+      - name: AAB yükle
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: android/app/build/outputs/bundle/release/*.aab
