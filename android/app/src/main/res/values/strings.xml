@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">hesap-makinesi</string>
+    <string name="title_activity_main">hesap-makinesi</string>
+    <string name="package_name">com.alieren.hesapmakinesi</string>
+    <string name="custom_url_scheme">com.alieren.hesapmakinesi</string>
+</resources>
